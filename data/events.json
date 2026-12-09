@@ -1,4 +1,56 @@
 [
- {"title":"Christmas Stocking Dance","type":"dance","date":"2026-12-18","location":"Western Dance Center","description":"Celebrate the season with the Valley Cross Trailers.","flyer":""},
- {"title":"Beginner Square Dance Lessons","type":"lesson","date":"2027-01-07","time":"7:00–8:30 PM","description":"$7 per lesson or $70 for 12 weeks. Lessons build on previous weeks. No experience necessary.","flyer":""}
+  {
+    "title": "Christmas Stocking Dance",
+    "type": "dance",
+    "date": "2026-12-18",
+    "location": "Western Dance Center",
+    "description": "Celebrate the Christmas season with the Valley Cross Trailers!",
+    "flyer": "flyers/2026 VCT Christmas Dance Flyer.png",
+    "pdf": "flyers/2026 VCT Christmas Dance Flyer.pdf"
+  },
+  {
+    "title": "Beginner Square Dance Lessons",
+    "type": "lesson",
+    "date": "2027-01-07",
+    "time": "7:00–8:30 PM",
+    "description": "$7 per lesson or $70 for 12 weeks. No experience necessary! Lessons build on previous weeks.",
+    "flyer": "flyers/2027 VCT Lesson Flyer.png",
+    "pdf": "flyers/2027 VCT Lesson Flyer.pdf"
+  },
+  {
+    "title": "Black & White Ball",
+    "type": "dance",
+    "date": "2027-01-22",
+    "location": "Western Dance Center",
+    "description": "Join us for our Black & White Ball!",
+    "flyer": "flyers/2027 VCT Jan Black & White Ball flyer.png",
+    "pdf": "flyers/2027 VCT Jan Black & White Ball flyer.pdf"
+  },
+  {
+    "title": "Dancing Through the Decades",
+    "type": "dance",
+    "date": "2027-02-26",
+    "location": "Western Dance Center",
+    "description": "Celebrate your favorite decade with a fun evening of square dancing.",
+    "flyer": "flyers/2027 Feb VCT Dance Thru the Decades Flyer.png",
+    "pdf": "flyers/2027 Feb VCT Dance Thru the Decades Flyer.pdf"
+  },
+  {
+    "title": "Anniversary Dance / Easter Bunny Hop",
+    "type": "dance",
+    "date": "2027-03-26",
+    "location": "Western Dance Center",
+    "description": "Celebrate our club anniversary with an Easter-themed evening of dancing.",
+    "flyer": "",
+    "pdf": ""
+  },
+  {
+    "title": "Red Carpet: A Night at the Movies",
+    "type": "dance",
+    "date": "2027-04-23",
+    "location": "Western Dance Center",
+    "description": "Join us for a Hollywood-inspired evening of square dancing.",
+    "flyer": "",
+    "pdf": ""
+  }
 ]
