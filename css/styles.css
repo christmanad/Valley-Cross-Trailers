@@ -627,3 +627,241 @@ button:focus-visible {
     max-height: 450px;
   }
 }
+
+/* ========================================
+   NAVIGATION COMPATIBILITY FIX
+   ======================================== */
+
+header {
+  background: var(--navy);
+  color: var(--white);
+}
+
+header nav:not(.site-nav) {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 18px 24px;
+}
+
+header nav:not(.site-nav) .brand {
+  color: white;
+  font-weight: 800;
+}
+
+footer:not(.site-footer) {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 32px 24px;
+}
+
+footer:not(.site-footer) a {
+  color: white;
+}
+
+/* ========================================
+   CLUB DANCES PAGE
+   ======================================== */
+
+.page-hero {
+  background: linear-gradient(
+    135deg,
+    var(--ice),
+    var(--cream)
+  );
+  padding: 48px 0;
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  margin-bottom: 18px;
+}
+
+.page-intro {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  font-size: 1.1rem;
+}
+
+.page-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ========================================
+   SEASON SCHEDULE
+   ======================================== */
+
+.season-section {
+  background: var(--cream);
+  padding: 48px 0;
+}
+
+.season-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.season-poster {
+  background: white;
+  padding: 14px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  max-width: 380px;
+  width: 100%;
+  margin: auto;
+}
+
+.season-poster img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.season-copy h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.season-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ========================================
+   UPCOMING DANCE CARDS
+   ======================================== */
+
+.dance-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.dance-cards .event-card {
+  height: 100%;
+}
+
+.dance-cards .flyer-preview {
+  background: var(--cream);
+}
+
+.dance-cards .flyer-preview img {
+  max-height: 380px;
+  object-fit: contain;
+}
+
+#upcoming,
+#season {
+  scroll-margin-top: 100px;
+}
+
+/* ========================================
+   DANCE LOCATION AND INFORMATION
+   ======================================== */
+
+.dance-location {
+  background: var(--ice);
+  padding: 48px 0;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.dance-information {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.dance-information ul {
+  padding-left: 22px;
+}
+
+.dance-information li {
+  margin-bottom: 8px;
+}
+
+.dance-information li::marker {
+  color: var(--teal);
+}
+
+/* ========================================
+   RESPONSIVE MOBILE AND TABLET LAYOUT
+   ======================================== */
+
+@media (max-width: 980px) {
+
+  .dance-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .season-grid {
+    gap: 28px;
+  }
+
+}
+
+@media (max-width: 760px) {
+
+  header nav:not(.site-nav) .navlinks {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .season-grid,
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .season-copy {
+    text-align: center;
+  }
+
+  .season-actions {
+    justify-content: center;
+  }
+
+  .season-poster {
+    max-width: 320px;
+  }
+
+  .page-hero,
+  .season-section,
+  .dance-location {
+    padding: 32px 0;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .dance-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .page-actions .button,
+  .season-actions .button {
+    width: 100%;
+    text-align: center;
+  }
+
+}
