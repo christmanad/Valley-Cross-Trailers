@@ -515,3 +515,56 @@ button:focus-visible {
     font-size: 1.2rem;
   }
 }
+/* Homepage refinements */
+
+.hero {
+  padding: 42px 0 40px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+
+.hero-text {
+  font-size: 1.05rem;
+  margin-bottom: 18px;
+}
+
+.hero-actions {
+  margin-bottom: 20px;
+}
+
+.hero-highlights {
+  display: none;
+}
+
+.logo-card {
+  padding: 12px;
+  width: min(100%, 420px);
+  overflow: hidden;
+}
+
+.logo-card img {
+  width: 100%;
+  transform: scale(1.45);
+}
+
+.section {
+  padding: 48px 0;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 32px 0;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .logo-card {
+    max-width: 300px;
+  }
+}
