@@ -1144,3 +1144,62 @@ footer:not(.site-footer) a {
   }
 
 }
+
+/* ========================================
+   NAVIGATION CLUB LOGO
+   ======================================== */
+
+.brand-with-logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-logo {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  background: var(--cream);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.nav-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.6);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-nav {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+@media (max-width: 760px) {
+
+  .nav-logo {
+    width: 54px;
+    height: 54px;
+  }
+
+  .brand-with-logo {
+    gap: 10px;
+  }
+
+  .brand-top {
+    font-size: 1rem;
+  }
+
+  .brand-bottom {
+    font-size: 0.65rem;
+  }
+
+}
