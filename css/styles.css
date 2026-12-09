@@ -1075,3 +1075,72 @@ footer:not(.site-footer) a {
     transition: none;
   }
 }
+
+/* ========================================
+   WEBSITE PHOTOGRAPHY
+   ======================================== */
+
+.hero-photo,
+.dance-hero-image {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 5px solid white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(23,43,64,0.15);
+}
+
+.hero-photo img,
+.dance-hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  transform: none;
+}
+
+.hero-grid,
+.dance-hero-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.hero,
+.dance-hero {
+  padding: 48px 0;
+}
+
+.hero h1,
+.dance-hero h1 {
+  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+  line-height: 1.12;
+}
+
+@media (max-width: 760px) {
+
+  .hero-grid,
+  .dance-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-photo,
+  .dance-hero-image {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .hero-photo img,
+  .dance-hero-image img {
+    height: auto;
+  }
+
+  .hero,
+  .dance-hero {
+    padding: 32px 0;
+  }
+
+}
