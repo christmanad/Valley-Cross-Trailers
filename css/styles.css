@@ -568,3 +568,62 @@ button:focus-visible {
     max-width: 300px;
   }
 }
+/* ========================================
+   EVENT FLYER STYLING
+   ======================================== */
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.flyer-preview {
+  display: block;
+  background: #f3f0e9;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.flyer-preview img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  margin: 0;
+  transition: transform 0.2s ease;
+}
+
+.flyer-preview:hover img {
+  transform: scale(1.025);
+}
+
+.flyer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.flyer-actions .button {
+  font-size: 0.85rem;
+  padding: 10px 14px;
+  text-align: center;
+  margin: 0;
+}
+
+.flyer-view {
+  flex-basis: 100%;
+}
+
+@media (max-width: 600px) {
+  .flyer-actions .button {
+    width: 100%;
+  }
+
+  .flyer-preview img {
+    max-height: 450px;
+  }
+}
