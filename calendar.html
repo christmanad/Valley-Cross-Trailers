@@ -1,1 +1,118 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Valley Cross Trailers Square Dance Club in Spokane Valley, Washington. Dances, lessons and community."><title>Calendar | Valley Cross Trailers</title><link rel="stylesheet" href="css/styles.css"><script defer src="js/events.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main navigation"><a class="brand" href="index.html">VALLEY CROSS TRAILERS</a><div class="navlinks"><a href="index.html">Home</a><a href="dances.html">Club Dances</a><a href="lessons.html">Lessons</a><a href="calendar.html" aria-current="page">Calendar</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div></nav></header><main id="main"><section class="wrap"><h1>Event calendar</h1><p>Upcoming dances and lessons in date order.</p><div class="cards" data-events="all">Loading schedule…</div></section></main><footer><strong>Valley Cross Trailers Square Dance Club</strong><br>Spokane Valley, Washington<br><a href="contact.html">Contact us</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Calendar of Valley Cross Trailers square dances and lessons in Spokane Valley, Washington.">
+  <title>Calendar | Valley Cross Trailers</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="images/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/events.js"></script>
+</head>
+<body class="calendar-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand brand-with-logo" href="index.html">
+        <div class="nav-logo">
+          <img src="images/logo.webp" alt="">
+        </div>
+        <div class="brand-text">
+          <span class="brand-top">Valley Cross Trailers</span>
+          <span class="brand-bottom">Square Dance Club</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">
+        Menu
+      </button>
+
+      <div class="navlinks" id="navlinks">
+        <a href="index.html">Home</a>
+        <a href="dances.html">Club Dances</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="calendar.html" aria-current="page">Calendar</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="wrap">
+        <p class="eyebrow">Plan Ahead</p>
+        <h1>Event <span class="accent">Calendar</span></h1>
+        <p class="dance-hero-description">Club dances and beginner lessons at the Western Dance Center. Click any event for details and flyers.</p>
+        <div class="legend">
+          <span><i class="dot dot-dance"></i> Club dance</span>
+          <span><i class="dot dot-lesson"></i> Lessons</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="month-calendar" data-month-calendar>
+          <div class="month-head">
+            <button class="month-btn" type="button" data-month-prev aria-label="Previous month">‹</button>
+            <h2 data-month-title aria-live="polite">Loading…</h2>
+            <button class="month-btn" type="button" data-month-next aria-label="Next month">›</button>
+          </div>
+          <div class="month-grid" data-month-grid></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt-section" id="list">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Upcoming</p>
+            <h2>All upcoming events</h2>
+          </div>
+          <a class="text-link" href="flyers/2026%E2%80%932027%20Square%20Dance%20Season%20Poster.png" target="_blank" rel="noopener">View season poster</a>
+        </div>
+        <div class="cards dance-cards" data-events="all">Loading schedule…</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <div>
+        <strong>Valley Cross Trailers Square Dance Club</strong><br>
+        Western Dance Center • 1901 N. Sullivan Road, Spokane Valley, WA<br>
+        Call or text Adam: <a href="tel:+14068710607">406-871-0607</a>
+      </div>
+      <div class="footer-links">
+        <a href="calendar.html">Calendar</a>
+        <a href="dances.html">Club Dances</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('#navlinks');
+
+    if (menuButton && navLinks) {
+      menuButton.addEventListener('click', () => {
+        const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!expanded));
+        navLinks.classList.toggle('open', !expanded);
+      });
+    }
+  </script>
+</body>
+</html>
