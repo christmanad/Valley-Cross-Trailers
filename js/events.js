@@ -75,8 +75,8 @@ function expand(events) {
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-function flyerButton(text, file, cls, download = false) {
-  const a = el('a', text, cls);
+function link(text, file, download = false) {
+  const a = el('a', text);
   a.href = encodeURI(file);
 
   if (download) {
@@ -89,63 +89,67 @@ function flyerButton(text, file, cls, download = false) {
   return a;
 }
 
+/* One event as an admission ticket: date stub, details, flyer */
 function card(e) {
-  const n = el('article', '', 'card event-card event-' + e.type);
+  const d = toDate(e.date);
+  const n = el('article', '', 'ticket ticket-' + e.type);
   n.id = e.id;
 
-  n.append(
-    el('div', e.type === 'dance' ? 'CLUB DANCE' : 'LESSONS', 'eyebrow'),
-    el('h3', e.title),
-    el('p', longDate(e.date), 'date')
+  const stub = el('div', '', 'ticket-stub');
+  stub.append(
+    el('span', d.toLocaleDateString('en-US', { month: 'short' }), 'm'),
+    el('span', String(d.getDate()), 'd'),
+    el('span', d.toLocaleDateString('en-US', { weekday: 'long' }), 'w')
   );
 
+  const body = el('div', '', 'ticket-body');
+  body.append(el('h3', e.title));
+
+  let kind = e.type === 'dance' ? 'Club dance' : 'Lessons';
   if (e.session) {
     const until = toDate(e.lastDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-    n.append(el('p', `Week ${e.session} of ${e.sessions} • weekly through ${until}`, 'session'));
+    kind += `, week ${e.session} of ${e.sessions} (weekly through ${until})`;
   }
+  body.append(el('p', kind, 'ticket-kind'));
 
-  for (const k of ['time', 'location', 'admission', 'dancing']) {
-    if (e[k]) n.append(el('p', e[k]));
-  }
+  const facts = el('dl', '', 'ticket-facts');
+  [
+    ['When', longDate(e.date) + (e.time ? ', ' + e.time : '')],
+    ['Where', e.location],
+    ['Cost', e.admission],
+    ['Dancing', e.dancing],
+    ['Caller', e.caller],
+    ['Cuer', e.cuer]
+  ].forEach(([k, v]) => {
+    if (v) facts.append(el('dt', k), el('dd', v));
+  });
+  body.append(facts);
 
-  const staff = [
-    e.caller && 'Caller: ' + e.caller,
-    e.cuer && 'Cuer: ' + e.cuer
-  ].filter(Boolean).join(' • ');
-
-  if (staff) n.append(el('p', staff, 'staff'));
-  if (e.description) n.append(el('p', e.description));
-
-  if (e.flyer) {
-    const imageLink = el('a', '', 'flyer-preview');
-    imageLink.href = encodeURI(e.flyer);
-    imageLink.target = '_blank';
-    imageLink.rel = 'noopener';
-
-    const img = el('img', '', 'flyer');
-    img.src = encodeURI(e.flyer);
-    img.alt = 'Flyer for ' + e.title;
-    img.loading = 'lazy';
-
-    imageLink.append(img);
-    n.append(imageLink);
-  }
+  if (e.description) body.append(el('p', e.description));
 
   if (e.flyer || e.pdf) {
-    const actions = el('div', '', 'flyer-actions');
+    const links = el('div', '', 'ticket-links');
+    if (e.flyer) links.append(link('View flyer', e.flyer));
+    if (e.pdf) links.append(link('Download PDF', e.pdf, true));
+    body.append(links);
+  }
 
-    if (e.flyer) {
-      actions.append(
-        flyerButton('View Full-Size Flyer', e.flyer, 'button flyer-view'),
-        flyerButton('Download Image', e.flyer, 'button secondary', true)
-      );
-    }
+  n.append(stub, body);
 
-    if (e.pdf) {
-      actions.append(flyerButton('Download PDF', e.pdf, 'button secondary', true));
-    }
+  if (e.flyer) {
+    const a = el('a', '', 'ticket-flyer');
+    a.href = encodeURI(e.flyer);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Open the flyer for ' + e.title);
 
-    n.append(actions);
+    const img = el('img');
+    img.src = encodeURI(e.flyer);
+    img.alt = '';
+    img.loading = 'lazy';
+
+    a.append(img);
+    n.append(a);
   }
 
   return n;
@@ -168,7 +172,7 @@ function fillLists(all) {
     if (n.hasAttribute('data-next')) list = list.slice(0, 1);
 
     n.replaceChildren(
-      ...(list.length ? list.map(card) : [el('p', 'Check back soon for upcoming dates.')])
+      ...(list.length ? list.map(card) : [el('p', 'New dates are posted here as soon as they are set. Call or text Adam at 406-871-0607 to ask what is coming up.', 'empty-note')])
     );
   });
 }
@@ -245,9 +249,9 @@ fetch('data/events.json')
   })
   .catch(() => {
     document.querySelectorAll('[data-events]').forEach(n => {
-      n.textContent = 'The schedule is temporarily unavailable.';
+      n.replaceChildren(el('p', 'The schedule could not load. Refresh the page to try again.', 'empty-note'));
     });
-    document.querySelectorAll('[data-month-title]').forEach(n => {
-      n.textContent = 'The calendar is temporarily unavailable.';
+    document.querySelectorAll('[data-month-grid]').forEach(n => {
+      n.replaceChildren(el('p', 'The calendar could not load. Refresh the page to try again.', 'month-error'));
     });
   });

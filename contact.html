@@ -8,30 +8,22 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="icon" href="images/logo.webp" type="image/webp">
   <link rel="stylesheet" href="css/styles.css">
-  <script defer src="js/events.js"></script>
 </head>
-<body class="contact-page">
+<body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="brand brand-with-logo" href="index.html">
-        <div class="nav-logo">
-          <img src="images/logo.webp" alt="">
-        </div>
-        <div class="brand-text">
-          <span class="brand-top">Valley Cross Trailers</span>
-          <span class="brand-bottom">Square Dance Club</span>
-        </div>
+      <a class="brand" href="index.html">
+        <img src="images/logo-clear.webp" alt="">
+        <span class="brand-name">Valley Cross Trailers<small>Square Dance Club • Spokane Valley</small></span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">
-        Menu
-      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
 
       <div class="navlinks" id="navlinks">
         <a href="index.html">Home</a>
@@ -45,85 +37,66 @@
   </header>
 
   <main id="main">
-    <section class="page-banner">
+    <section class="barn page-head">
       <div class="wrap">
-        <p class="eyebrow">Get In Touch</p>
-        <h1>Contact <span class="accent">Us</span></h1>
-        <p class="dance-hero-description">Have a question about lessons, dances or the club? We’re happy to help.</p>
+        <h1>Contact us</h1>
+        <p>Questions about lessons, dances or the club? Adam is happy to help.</p>
       </div>
+      <img class="ridge" src="images/pine-ridge.svg" alt="">
     </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="detail-grid contact-grid">
-          <article class="detail-card">
-            <span class="detail-icon" aria-hidden="true">📞</span>
-            <h3>Call or text</h3>
-            <p>Adam<br><a class="big-link" href="tel:+14068710607">406-871-0607</a></p>
-            <div class="card-actions">
-              <a class="button" href="tel:+14068710607">Call</a>
-              <a class="button secondary" href="sms:+14068710607">Text</a>
-            </div>
-          </article>
-          <article class="detail-card">
-            <span class="detail-icon" aria-hidden="true">📍</span>
-            <h3>Where we dance</h3>
-            <p>Western Dance Center<br>1901 N. Sullivan Road<br>Spokane Valley, WA</p>
-            <div class="card-actions">
-              <a class="button" href="https://www.google.com/maps/search/?api=1&query=Western+Dance+Center+1901+N+Sullivan+Road+Spokane+Valley+WA" target="_blank" rel="noopener">Directions</a>
-            </div>
-          </article>
-          <article class="detail-card">
-            <span class="detail-icon" aria-hidden="true">📅</span>
-            <h3>When we dance</h3>
-            <p>Club dances on one Friday a month<br>Lessons on Thursdays, 7:00–8:30 PM</p>
-            <div class="card-actions">
-              <a class="button" href="calendar.html">See the calendar</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt-section">
-      <div class="wrap faq-wrap">
+    <section class="band">
+      <div class="wrap split">
         <div>
-          <p class="eyebrow">Quick Answers</p>
-          <h2>Before you call</h2>
-          <p>A few things people often ask us.</p>
+          <h2>Call or text Adam</h2>
+          <a class="phone-big" href="tel:+14068710607">406-871-0607</a>
+          <div class="actions">
+            <a class="btn" href="tel:+14068710607">Call Adam</a>
+            <a class="btn btn-plain" href="sms:+14068710607">Text Adam</a>
+          </div>
         </div>
-        <div class="faq-list">
-          <details class="faq-item">
+        <dl class="contact-lines">
+          <div><dt>Where we dance</dt><dd>Western Dance Center, 1901 N. Sullivan Road, Spokane Valley, WA</dd></div>
+          <div><dt>Club dances</dt><dd>One Friday a month, 7:00 to 9:00 PM. <a href="dances.html">See the dances</a></dd></div>
+          <div><dt>Lessons</dt><dd>Thursdays, 7:00 to 8:30 PM, starting January 7, 2027. <a href="lessons.html">About lessons</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band band-straw">
+      <div class="wrap split split-wide">
+        <div>
+          <h2>Quick answers</h2>
+        </div>
+        <div class="faq">
+          <details>
             <summary>Can visitors come to a club dance?</summary>
-            <p>Yes! Dancers from other clubs are always welcome. Check the <a href="dances.html">Club Dances</a> page and each dance’s flyer for times and admission.</p>
+            <p>Yes. Dancers from other clubs are always welcome. Each dance’s flyer on the <a href="dances.html">Club Dances</a> page has the time and admission.</p>
           </details>
-          <details class="faq-item">
+          <details>
             <summary>I’ve never danced. Where do I start?</summary>
             <p>Start with our <a href="lessons.html">beginner lessons</a>. No partner or experience is needed.</p>
           </details>
-          <details class="faq-item">
-            <summary>How do I find out about upcoming events?</summary>
-            <p>Everything is on our <a href="calendar.html">calendar</a>, and you can download each flyer to print or share.</p>
+          <details>
+            <summary>Where can I see what’s coming up?</summary>
+            <p>Every dance and lesson is on the <a href="calendar.html">calendar</a>, with flyers you can print or share.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="dance-location">
-      <div class="wrap location-grid">
+    <section class="band">
+      <div class="wrap split">
         <div>
-          <p class="eyebrow">Find Us</p>
-          <h2>Western Dance Center</h2>
-          <p>
-            1901 N. Sullivan Road<br>
-            Spokane Valley, Washington
-          </p>
-          <a class="button" href="https://www.google.com/maps/search/?api=1&query=Western+Dance+Center+1901+N+Sullivan+Road+Spokane+Valley+WA" target="_blank" rel="noopener">
-            Get Directions
-          </a>
+          <h2>Where we dance</h2>
+          <p class="address">Western Dance Center<br>1901 N. Sullivan Road<br>Spokane Valley, WA</p>
+          <p>Club dances are on Friday nights and lessons on Thursday nights.</p>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Western+Dance+Center+1901+N+Sullivan+Road+Spokane+Valley+WA" target="_blank" rel="noopener">Get directions</a>
+          </div>
         </div>
-        <div class="map-frame">
-          <iframe title="Map to the Western Dance Center"
+        <div class="map">
+          <iframe title="Map showing the Western Dance Center in Spokane Valley"
             src="https://maps.google.com/maps?q=Western+Dance+Center+1901+N+Sullivan+Road+Spokane+Valley+WA&z=15&output=embed"
             loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
@@ -133,19 +106,19 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-content">
+    <div class="wrap footer-grid">
       <div>
-        <strong>Valley Cross Trailers Square Dance Club</strong><br>
-        Western Dance Center • 1901 N. Sullivan Road, Spokane Valley, WA<br>
-        Call or text Adam: <a href="tel:+14068710607">406-871-0607</a>
+        <p class="footer-name">Valley Cross Trailers Square Dance Club</p>
+        <p>Western Dance Center, 1901 N. Sullivan Road, Spokane Valley, WA</p>
+        <p>Call or text Adam at <a href="tel:+14068710607">406-871-0607</a></p>
       </div>
-      <div class="footer-links">
-        <a href="calendar.html">Calendar</a>
+      <nav class="footer-links" aria-label="Footer">
         <a href="dances.html">Club Dances</a>
         <a href="lessons.html">Lessons</a>
+        <a href="calendar.html">Calendar</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
-      </div>
+      </nav>
     </div>
   </footer>
 
@@ -153,13 +126,11 @@
     const menuButton = document.querySelector('.menu-toggle');
     const navLinks = document.querySelector('#navlinks');
 
-    if (menuButton && navLinks) {
-      menuButton.addEventListener('click', () => {
-        const expanded = menuButton.getAttribute('aria-expanded') === 'true';
-        menuButton.setAttribute('aria-expanded', String(!expanded));
-        navLinks.classList.toggle('open', !expanded);
-      });
-    }
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      navLinks.classList.toggle('open', open);
+    });
   </script>
 </body>
 </html>
