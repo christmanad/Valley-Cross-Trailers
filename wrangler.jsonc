@@ -1,7 +1,13 @@
 {
   "name": "valley-cross-trailers",
+  "main": "worker.js",
   "compatibility_date": "2026-12-08",
+  "workers_dev": true,
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    { "binding": "CALENDAR", "id": "209064f561a843038a569c8bf0bdb0e5" }
+  ]
 }

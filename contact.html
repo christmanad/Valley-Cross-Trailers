@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Contact the Valley Cross Trailers Square Dance Club in Spokane Valley, WA. Call or text Adam at 406-871-0607.">
+  <meta name="description" content="Contact the Valley Cross Trailers Square Dance Club in Spokane Valley, WA. Send a message or call or text Adam at 406-871-0607.">
   <title>Contact | Valley Cross Trailers</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
 
   <link rel="icon" href="images/logo.webp" type="image/webp">
   <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/contact.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,26 +41,65 @@
     <section class="barn page-head">
       <div class="wrap">
         <h1>Contact us</h1>
-        <p>Questions about lessons, dances or the club? Adam is happy to help.</p>
+        <p>Questions about lessons, dances or the club? Send a message or give Adam a call.</p>
       </div>
       <img class="ridge" src="images/pine-ridge.svg" alt="">
     </section>
 
     <section class="band">
-      <div class="wrap split">
+      <div class="wrap split split-form">
         <div>
-          <h2>Call or text Adam</h2>
+          <h2>Send us a message</h2>
+          <p>We’ll write back by email, usually within a day or two.</p>
+          <form class="form-card" id="contactForm" novalidate>
+            <div class="field">
+              <label for="topic">What’s it about?</label>
+              <select id="topic" name="topic">
+                <option>Lessons</option>
+                <option>Club dances</option>
+                <option>Joining the club</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone <span class="opt">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6" required></textarea>
+            </div>
+            <div class="trap" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn" type="submit" id="sendBtn">Send message</button>
+            <p class="status" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div>
+          <h2>Or call or text Adam</h2>
           <a class="phone-big" href="tel:+14068710607">406-871-0607</a>
           <div class="actions">
             <a class="btn" href="tel:+14068710607">Call Adam</a>
             <a class="btn btn-plain" href="sms:+14068710607">Text Adam</a>
           </div>
+          <dl class="contact-lines">
+            <div><dt>Where we dance</dt><dd>Western Dance Center, 1901 N. Sullivan Road, Spokane Valley, WA</dd></div>
+            <div><dt>Club dances</dt><dd>One Friday a month, 7:00 to 9:00 PM. <a href="dances.html">See the dances</a></dd></div>
+            <div><dt>Lessons</dt><dd>Thursdays, 7:00 to 8:30 PM, starting January 7, 2027. <a href="lessons.html">About lessons</a></dd></div>
+          </dl>
         </div>
-        <dl class="contact-lines">
-          <div><dt>Where we dance</dt><dd>Western Dance Center, 1901 N. Sullivan Road, Spokane Valley, WA</dd></div>
-          <div><dt>Club dances</dt><dd>One Friday a month, 7:00 to 9:00 PM. <a href="dances.html">See the dances</a></dd></div>
-          <div><dt>Lessons</dt><dd>Thursdays, 7:00 to 8:30 PM, starting January 7, 2027. <a href="lessons.html">About lessons</a></dd></div>
-        </dl>
       </div>
     </section>
 

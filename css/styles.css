@@ -865,3 +865,153 @@ a:hover { color: var(--red-deep); }
   html { scroll-behavior: auto; }
   .btn, .gallery img { transition: none; }
 }
+
+/* ---------- Forms (contact + calendar editor) ---------- */
+
+.form-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--gold);
+  padding: 26px;
+}
+
+.band-straw .form-card { background: white; }
+
+.signin-card { max-width: 460px; }
+
+.split-form { grid-template-columns: 1.15fr 0.85fr; }
+
+.field { margin: 0 0 16px; border: 0; padding: 0; min-width: 0; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+.field label,
+.field legend {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.opt, .hint { font-weight: 400; color: var(--muted); }
+.hint { font-size: 0.92rem; margin: 6px 0 0; }
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="password"],
+.field input[type="date"],
+.field input[type="number"],
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  padding: 10px 12px;
+}
+
+.field input[type="number"] { max-width: 8rem; }
+.field input[type="file"] { font: inherit; font-size: 0.95rem; max-width: 100%; }
+.field textarea { resize: vertical; }
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 0;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin-right: 22px;
+  cursor: pointer;
+}
+
+.check input { width: 18px; height: 18px; accent-color: var(--red); }
+
+.trap { position: absolute; left: -9999px; }
+
+.status { margin: 12px 0 0; font-weight: 600; min-height: 1.6em; }
+.status-good { color: var(--pine); }
+.status-bad { color: var(--red); }
+
+.file-now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.quiet-link { margin: 0; color: var(--muted); }
+
+/* ---------- Calendar editor ---------- */
+
+.edit-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.edit-list {
+  border-top: 3px solid var(--ink);
+  margin-bottom: 36px;
+}
+
+.edit-row {
+  display: grid;
+  grid-template-columns: 11rem 1fr auto;
+  gap: 8px 18px;
+  align-items: center;
+  padding: 12px 0 12px 14px;
+  border-bottom: 1px solid var(--rule);
+  border-left: 6px solid var(--red);
+}
+
+.edit-lesson { border-left-color: var(--gold); }
+.edit-row.is-past { opacity: 0.6; }
+
+.edit-when { font-weight: 700; color: var(--ink); }
+.edit-what strong { display: block; font-family: var(--display); font-size: 1.15rem; color: var(--ink); }
+.edit-what span { color: var(--muted); font-size: 0.95rem; }
+
+.edit-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.edit-btns .btn { margin: 0; }
+
+.form-panel { scroll-margin-top: 16px; }
+
+@media (max-width: 980px) {
+  .split-form { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .form-card { padding: 18px; }
+  .field-row { grid-template-columns: 1fr; }
+  .edit-row { grid-template-columns: 1fr; }
+}
+
+.field .check { display: inline-flex; margin-bottom: 0; }
+.actions + .contact-lines { margin-top: 28px; }

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Editor for the Valley Cross Trailers calendar.">
+  <title>Edit the calendar | Valley Cross Trailers</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="images/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/edit.js"></script>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <img src="images/logo-clear.webp" alt="">
+        <span class="brand-name">Valley Cross Trailers<small>Square Dance Club • Spokane Valley</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+
+      <div class="navlinks" id="navlinks">
+        <a href="index.html">Home</a>
+        <a href="dances.html">Club Dances</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="barn page-head">
+      <div class="wrap">
+        <h1>Edit the calendar</h1>
+        <p>Add, change or remove club dances and lessons. Changes show on the website as soon as you save.</p>
+      </div>
+      <img class="ridge" src="images/pine-ridge.svg" alt="">
+    </section>
+
+    <section class="band" id="signin">
+      <div class="wrap">
+        <form class="form-card signin-card" id="signinForm">
+          <h2>Sign in</h2>
+          <p>Type the club’s editing passcode. Ask Adam if you don’t have it.</p>
+          <div class="field">
+            <label for="passcode">Editing passcode</label>
+            <input id="passcode" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn" type="submit">Open the editor</button>
+          <p class="status" id="signinStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="band" id="editor" hidden>
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Club events</h2>
+          <button class="link-button" type="button" id="signout">Sign out</button>
+        </div>
+
+        <div class="edit-toolbar">
+          <button class="btn" type="button" id="addDance">Add a club dance</button>
+          <button class="btn btn-gold" type="button" id="addLesson">Add lessons</button>
+          <label class="check"><input type="checkbox" id="showPast"> Show past events</label>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <div class="edit-list" id="eventList"></div>
+
+        <div class="form-panel" id="formPanel" hidden>
+          <form class="form-card" id="eventForm" novalidate>
+            <h2 id="formTitle">New event</h2>
+            <input type="hidden" name="type" value="dance">
+
+            <fieldset class="field">
+              <legend>Kind of event</legend>
+              <label class="check"><input type="radio" name="kind" value="dance"> Club dance</label>
+              <label class="check"><input type="radio" name="kind" value="lesson"> Lessons</label>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-title">Name</label>
+                <input id="f-title" name="title" type="text" placeholder="Black &amp; White Ball" required>
+              </div>
+              <div class="field">
+                <label for="f-date">Date <span class="opt">(first night, for lessons)</span></label>
+                <input id="f-date" name="date" type="date" required>
+              </div>
+            </div>
+
+            <div class="field" id="weeksRow" hidden>
+              <label for="f-weeks">How many weeks?</label>
+              <input id="f-weeks" name="weeks" type="number" min="1" max="52" value="12">
+              <p class="hint">The calendar shows every week. Put 1 for a single night.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-time">Time</label>
+                <input id="f-time" name="time" type="text" placeholder="7:00–9:00 PM">
+              </div>
+              <div class="field">
+                <label for="f-location">Where</label>
+                <input id="f-location" name="location" type="text" placeholder="Western Dance Center">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-admission">Cost</label>
+                <input id="f-admission" name="admission" type="text" placeholder="$10 per person • $5 youth (18 &amp; under)">
+              </div>
+              <div class="field">
+                <label for="f-dancing">Dancing</label>
+                <input id="f-dancing" name="dancing" type="text" placeholder="Mainstream squares with double rounds">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-caller">Caller</label>
+                <input id="f-caller" name="caller" type="text">
+              </div>
+              <div class="field">
+                <label for="f-cuer">Cuer</label>
+                <input id="f-cuer" name="cuer" type="text">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-description">A sentence about it <span class="opt">(optional)</span></label>
+              <textarea id="f-description" name="description" rows="3"></textarea>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-flyer">Flyer picture <span class="opt">(JPG or PNG, up to 5 MB)</span></label>
+                <input id="f-flyer" name="flyerFile" type="file" accept="image/jpeg,image/png,image/webp">
+                <div class="file-now" id="flyerNow" hidden></div>
+              </div>
+              <div class="field">
+                <label for="f-pdf">Flyer PDF for printing <span class="opt">(optional)</span></label>
+                <input id="f-pdf" name="pdfFile" type="file" accept="application/pdf">
+                <div class="file-now" id="pdfNow" hidden></div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="submit" id="saveBtn">Save event</button>
+              <button class="btn btn-plain" type="button" id="cancel">Cancel</button>
+            </div>
+            <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-name">Valley Cross Trailers Square Dance Club</p>
+        <p>Western Dance Center, 1901 N. Sullivan Road, Spokane Valley, WA</p>
+        <p>Call or text Adam at <a href="tel:+14068710607">406-871-0607</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="dances.html">Club Dances</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('#navlinks');
+
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      navLinks.classList.toggle('open', open);
+    });
+  </script>
+</body>
+</html>

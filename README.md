@@ -9,3 +9,15 @@ Before launch: confirm event times, lesson location, contact details, remaining 
 
 ## Design
 Colors come from the club logo plus Spokane: barn red `#A1282C`, harvest gold `#E4A93C`, lettering ink `#1F2433`, straw `#F3E7CC`, ponderosa green `#2E4636`. Headings use Zilla Slab and body text uses Public Sans (Google Fonts). The Spokane horizon (`images/spokane-skyline.svg`) and pine ridge (`images/pine-ridge.svg`) sit at the bottom of the red page headers. `images/logo-clear.webp` is the logo with its background removed, used in the header.
+
+## Editing the calendar
+Club officers edit dances and lessons at `/edit.html` (also linked at the bottom of the Calendar page).
+It asks for the editing passcode, which is the secret `EDIT_PASSCODE` in Cloudflare
+(Workers & Pages → valley-cross-trailers → Settings → Variables and Secrets).
+Events and uploaded flyers are kept in the Cloudflare storage `valley-cross-trailers-calendar`;
+a dated backup is kept for 90 days each day the calendar is saved. `data/events.json` is only the starting list.
+`worker.js` is the small program that saves and serves the calendar.
+
+## Contact form
+Messages are emailed through Web3Forms. The club's access key goes in `js/contact.js` (`WEB3FORMS_KEY`).
+Until it's filled in, the form asks visitors to call or text Adam instead.

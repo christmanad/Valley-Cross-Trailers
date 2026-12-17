@@ -237,11 +237,18 @@ function monthCalendar(root, all) {
   draw();
 }
 
-fetch('data/events.json')
-  .then(r => {
+/* The live calendar comes from the website's editor (/api/events).
+   data/events.json is the starting list, used if the editor can't be reached. */
+function getJSON(url) {
+  return fetch(url, { cache: 'no-store' }).then(r => {
     if (!r.ok) throw new Error('Schedule unavailable');
     return r.json();
-  })
+  });
+}
+
+getJSON('/api/events')
+  .then(d => d.events)
+  .catch(() => getJSON('data/events.json'))
   .then(events => {
     const all = expand(events);
     fillLists(all);
