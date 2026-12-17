@@ -4,7 +4,7 @@
    Paste the club's Web3Forms access key between the quotes.
    ========================================================== */
 
-const WEB3FORMS_KEY = '';
+const WEB3FORMS_KEY = '9a3b7414-8eef-452e-aa7f-effee48935ee';
 
 (() => {
   const form = document.getElementById('contactForm');
