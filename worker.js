@@ -147,6 +147,12 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    /* valleycrosstrailers.com (without www) goes to www.valleycrosstrailers.com */
+    if (url.hostname === "valleycrosstrailers.com") {
+      url.hostname = "www.valleycrosstrailers.com";
+      return Response.redirect(url.toString(), 301);
+    }
+
     try {
       if (path === "/api/events") {
         if (request.method === "GET") {

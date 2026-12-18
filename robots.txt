@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /edit.html
 Disallow: /api/
 
-Sitemap: https://valley-cross-trailers.adam-christman91.workers.dev/sitemap.xml
+Sitemap: https://www.valleycrosstrailers.com/sitemap.xml

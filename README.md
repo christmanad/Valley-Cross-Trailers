@@ -25,4 +25,4 @@ Until it's filled in, the form asks visitors to call or text Adam instead.
 ## Flyers, link previews and search
 - Each flyer picture in `flyers/` has a small preview in `flyers/previews/` (same name, `.webp`) that the event tickets and posters show; "View flyer" still opens the full-size file. When adding a flyer by hand, add a preview too, or upload it through the calendar editor, which shrinks pictures automatically.
 - `images/share.jpg` is the picture shown when the site is shared on Facebook or in a text message.
-- `sitemap.xml` and `robots.txt` help search engines. If the club gets its own domain, change the site address in all pages' link-preview tags, `sitemap.xml` and `robots.txt`.
+- `sitemap.xml` and `robots.txt` help search engines. The site's address, https://www.valleycrosstrailers.com, is written into every page's link-preview tags and into `sitemap.xml` and `robots.txt`; if it ever changes, update those. `worker.js` sends visitors who leave off the www to the www address.
