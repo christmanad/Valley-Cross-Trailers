@@ -1042,3 +1042,22 @@ a:hover { color: var(--red-deep); }
 .actions + .contact-lines { margin-top: 28px; }
 
 .file-now[hidden] { display: none; }
+
+/* ---------- 3D call animations ---------- */
+
+.animator {
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--gold);
+  background: white;
+  min-height: 420px;
+}
+
+.animator .sda-call:empty::before {
+  content: "Loading the 3D dancers…";
+  display: block;
+  margin: 0;
+  padding: 40px 24px;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  color: var(--muted);
+}

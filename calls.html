@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Watch square dance calls in 3D. Pick a call and see a square of dancers move through it, from the Valley Cross Trailers in Spokane Valley, WA.">
+  <title>Square Dance Calls in 3D | Valley Cross Trailers</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="canonical" href="https://valley-cross-trailers.adam-christman91.workers.dev/calls.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Valley Cross Trailers Square Dance Club">
+  <meta property="og:title" content="Square Dance Calls in 3D | Valley Cross Trailers">
+  <meta property="og:description" content="Watch square dance calls in 3D. Pick a call and see a square of dancers move through it, from the Valley Cross Trailers in Spokane Valley, WA.">
+  <meta property="og:url" content="https://valley-cross-trailers.adam-christman91.workers.dev/calls.html">
+  <meta property="og:image" content="https://valley-cross-trailers.adam-christman91.workers.dev/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Valley Cross Trailers logo beside dancers swinging partners at a club dance">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="images/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <img src="images/logo-clear.webp" alt="">
+        <span class="brand-name">Valley Cross Trailers<small>Square Dance Club • Spokane Valley</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+
+      <div class="navlinks" id="navlinks">
+        <a href="index.html">Home</a>
+        <a href="dances.html">Club Dances</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="calls.html" aria-current="page">3D Calls</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="barn page-head">
+      <div class="wrap">
+        <h1>Square dance calls in 3D</h1>
+        <p>Pick a call and watch a square of dancers move through it. It’s a handy way to review what you learned at lessons.</p>
+      </div>
+      <img class="ridge" src="images/pine-ridge.svg" alt="">
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="animator">
+          <div class="sda-call" data-picker data-panels="steps,about,checks" data-figures="people"></div>
+        </div>
+        <noscript><p>The 3D dancers need JavaScript turned on in your browser.</p></noscript>
+      </div>
+    </section>
+
+    <section class="band band-straw">
+      <div class="wrap split split-wide">
+        <div>
+          <h2>Learning to dance?</h2>
+        </div>
+        <div>
+          <p>Watching a call helps, but nothing beats dancing it. Our beginner class meets on Thursday nights, 7:00 to 8:30, and no partner or experience is needed.</p>
+          <div class="actions">
+            <a class="btn" href="lessons.html">About lessons</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://call-animator.web.app/engine/loader.js" async></script>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-name">Valley Cross Trailers Square Dance Club</p>
+        <p>Western Dance Center, 1901 N. Sullivan Road, Spokane Valley, WA</p>
+        <p>Call or text Adam at <a href="tel:+14068710607">406-871-0607</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="dances.html">Club Dances</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="calls.html">3D Calls</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('#navlinks');
+
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      navLinks.classList.toggle('open', open);
+    });
+  </script>
+</body>
+</html>
