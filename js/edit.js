@@ -249,26 +249,71 @@
     editing = -1;
   }
 
-  /* current file for flyer/pdf, with a "remove" choice */
-  function setFile(k, path) {
+  /* The flyer picture and the PDF each have a slot that shows the file the event has now,
+     with a button to remove it, and the file just picked, with a button to un-pick it. */
+  const NAMES = { flyer: 'flyer picture', pdf: 'PDF' };
+
+  function button(text, fn, plain) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-small' + (plain ? ' btn-plain' : '');
+    b.textContent = text;
+    b.addEventListener('click', fn);
+    return b;
+  }
+
+  function drawSlot(k) {
     const box = $('#' + k + 'Now');
-    box.dataset.path = path || '';
+    const input = F(k + 'File');
+    const path = box.dataset.path || '';
+    const removed = box.dataset.removed === 'yes';
+    const picked = input.files && input.files[0];
     box.replaceChildren();
+
+    if (picked) {
+      const p = document.createElement('p');
+      p.textContent = 'New ' + NAMES[k] + ': ' + picked.name + (path && !removed ? ' (replaces the current one when you save)' : '');
+      box.append(p, button('Don’t use this file', () => { input.value = ''; drawSlot(k); }, true));
+      box.hidden = false;
+      return;
+    }
+
     if (!path) { box.hidden = true; return; }
     box.hidden = false;
+
+    if (removed) {
+      const p = document.createElement('p');
+      p.className = 'status-bad';
+      p.textContent = 'The ' + NAMES[k] + ' will be removed when you save.';
+      box.append(p, button('Undo', () => { box.dataset.removed = ''; drawSlot(k); }, true));
+      return;
+    }
+
     const a = document.createElement('a');
     a.href = encodeURI(path);
     a.target = '_blank';
     a.rel = 'noopener';
-    a.textContent = k === 'flyer' ? 'See the current flyer' : 'See the current PDF';
-    const lab = document.createElement('label');
-    lab.className = 'check';
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.name = k + 'Remove';
-    lab.append(cb, document.createTextNode(' Remove it'));
-    box.append(a, lab);
+    if (k === 'flyer') {
+      const img = document.createElement('img');
+      img.src = encodeURI(path);
+      img.alt = 'Current flyer';
+      img.className = 'file-thumb';
+      a.append(img);
+    } else {
+      a.textContent = 'Open the current PDF';
+    }
+    box.append(a, button('Remove ' + (k === 'flyer' ? 'flyer' : 'PDF'), () => { box.dataset.removed = 'yes'; drawSlot(k); }));
   }
+
+  function setFile(k, path) {
+    const box = $('#' + k + 'Now');
+    box.dataset.path = path || '';
+    box.dataset.removed = '';
+    F(k + 'File').value = '';
+    drawSlot(k);
+  }
+
+  ['flyer', 'pdf'].forEach(k => F(k + 'File').addEventListener('change', () => drawSlot(k)));
 
   /* Flyer pictures are shrunk to 1600 pixels tall before upload, so pages stay quick on phones.
      The PDF is kept as it is, for printing. */
@@ -321,7 +366,7 @@
     btn.disabled = true;
     say(formStatus, 'Saving…');
 
-    const keep = k => (F(k + 'Remove') && F(k + 'Remove').checked) ? '' : ($('#' + k + 'Now').dataset.path || '');
+    const keep = k => $('#' + k + 'Now').dataset.removed === 'yes' ? '' : ($('#' + k + 'Now').dataset.path || '');
 
     Promise.all([uploadFile(F('flyerFile')), uploadFile(F('pdfFile'))])
       .then(([flyer, pdf]) => {

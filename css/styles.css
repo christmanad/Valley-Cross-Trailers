@@ -957,9 +957,25 @@ a:hover { color: var(--red-deep); }
 .file-now {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 18px;
-  margin-top: 8px;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--straw);
+  border: 1px solid var(--rule);
   font-size: 0.95rem;
+}
+
+.file-now p { margin: 0; flex: 1 1 100%; font-weight: 600; }
+.file-now .btn { margin: 0; }
+
+.file-thumb {
+  width: 84px;
+  height: 108px;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid var(--ink);
+  background: white;
 }
 
 .quiet-link { margin: 0; color: var(--muted); }
@@ -1024,3 +1040,5 @@ a:hover { color: var(--red-deep); }
 
 .field .check { display: inline-flex; margin-bottom: 0; }
 .actions + .contact-lines { margin-top: 28px; }
+
+.file-now[hidden] { display: none; }
