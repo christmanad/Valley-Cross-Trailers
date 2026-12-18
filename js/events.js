@@ -75,6 +75,13 @@ function expand(events) {
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
+/* Small preview picture for a flyer: flyers/X.png -> flyers/previews/X.webp.
+   Flyers uploaded through the editor are already shrunk. */
+function preview(file) {
+  const m = /^flyers\/([^/]+)\.(png|jpe?g)$/i.exec(file);
+  return m ? 'flyers/previews/' + m[1] + '.webp' : file;
+}
+
 function link(text, file, download = false) {
   const a = el('a', text);
   a.href = encodeURI(file);
@@ -144,7 +151,10 @@ function card(e) {
     a.setAttribute('aria-label', 'Open the flyer for ' + e.title);
 
     const img = el('img');
-    img.src = encodeURI(e.flyer);
+    img.src = encodeURI(preview(e.flyer));
+    img.addEventListener('error', () => {
+      if (img.src !== new URL(encodeURI(e.flyer), location.href).href) img.src = encodeURI(e.flyer);
+    }, { once: true });
     img.alt = '';
     img.loading = 'lazy';
 
@@ -210,7 +220,8 @@ function monthCalendar(root, all) {
 
       (byDate[key] || []).forEach(e => {
         const label = e.session ? `${e.title} (wk ${e.session})` : e.title;
-        const a = el('a', label, 'cal-event cal-' + e.type);
+        const a = el('a', '', 'cal-event cal-' + e.type);
+        a.append(el('span', label, 'cal-full'), el('span', e.type === 'dance' ? 'Dance' : 'Lesson', 'cal-short'));
         a.href = '#' + e.id;
         a.title = [label, e.time, e.location].filter(Boolean).join(' • ');
         cell.append(a);

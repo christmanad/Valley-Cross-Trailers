@@ -270,13 +270,34 @@
     box.append(a, lab);
   }
 
+  /* Flyer pictures are shrunk to 1600 pixels tall before upload, so pages stay quick on phones.
+     The PDF is kept as it is, for printing. */
+  function shrink(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !window.createImageBitmap) return Promise.resolve(file);
+    return createImageBitmap(file).then(bmp => {
+      const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * scale);
+      c.height = Math.round(bmp.height * scale);
+      const g = c.getContext('2d');
+      g.fillStyle = '#ffffff';
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise(res => c.toBlob(b => res(b && b.size < file.size
+        ? new File([b], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' })
+        : file), 'image/jpeg', 0.85));
+    }).catch(() => file);
+  }
+
   function uploadFile(input) {
-    const file = input.files && input.files[0];
-    if (!file) return Promise.resolve('');
-    if (file.size > 5 * 1024 * 1024) return Promise.reject(new Error('“' + file.name + '” is over 5 MB. Try a smaller picture.'));
-    const fd = new FormData();
-    fd.append('file', file);
-    return api('/api/files', { method: 'POST', body: fd }).then(d => d.path);
+    const picked = input.files && input.files[0];
+    if (!picked) return Promise.resolve('');
+    return shrink(picked).then(file => {
+      if (file.size > 5 * 1024 * 1024) throw new Error('“' + picked.name + '” is over 5 MB. Try a smaller file.');
+      const fd = new FormData();
+      fd.append('file', file);
+      return api('/api/files', { method: 'POST', body: fd }).then(d => d.path);
+    });
   }
 
   $('#addDance').addEventListener('click', () => openNew('dance'));
