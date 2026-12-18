@@ -142,6 +142,108 @@ async function sendFile(id, env) {
   return new Response(value, { headers });
 }
 
+
+/* ---------- Event details for Google (schema.org Event, JSON-LD) ---------- */
+
+const SITE = "https://www.valleycrosstrailers.com";
+const HALL = {
+  "@type": "Place",
+  name: "Western Dance Center",
+  address: { "@type": "PostalAddress", streetAddress: "1901 N Sullivan Rd", addressLocality: "Spokane Valley", addressRegion: "WA", postalCode: "99216", addressCountry: "US" },
+};
+const CLUB = { "@type": "Organization", name: "Valley Cross Trailers Square Dance Club", url: SITE + "/" };
+const SEO_PAGES = { "/": "all", "/index": "all", "/index.html": "all", "/dances": "dance", "/dances.html": "dance", "/lessons": "lesson", "/lessons.html": "lesson", "/calendar": "all", "/calendar.html": "all" };
+
+function offsetFor(date) {
+  const name = new Intl.DateTimeFormat("en-US", { timeZone: TZ, timeZoneName: "shortOffset" })
+    .formatToParts(new Date(date + "T19:00:00Z")).find((p) => p.type === "timeZoneName").value; // e.g. GMT-8
+  const m = /GMT([+-])(\d{1,2})(?::(\d\d))?/.exec(name);
+  if (!m) return "-08:00";
+  return m[1] + m[2].padStart(2, "0") + ":" + (m[3] || "00");
+}
+
+/* "7:00–9:00 PM" -> ["19:00", "21:00"] */
+function times(text) {
+  const m = /(\d{1,2})(?::(\d\d))?\s*(am|pm)?\s*[–—-]\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)/i.exec(text || "");
+  if (!m) return null;
+  const end = m[6].toLowerCase();
+  const start = (m[3] || end).toLowerCase();
+  const h24 = (h, ap) => (Number(h) % 12) + (ap === "pm" ? 12 : 0);
+  const fmt = (h, mm) => String(h).padStart(2, "0") + ":" + (mm || "00");
+  let sh = h24(m[1], start), eh = h24(m[4], end);
+  if (!m[3] && sh > eh) sh -= 12; // "11:30–1:00 pm"
+  return [fmt(sh, m[2]), fmt(eh, m[5])];
+}
+
+function addDays(iso, n) {
+  const d = new Date(iso + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function absolute(path) {
+  if (!path) return "";
+  if (/^https?:\/\//.test(path)) return path;
+  const m = /^flyers\/([^/]+)\.(png|jpe?g)$/i.exec(path);
+  const p = m ? "flyers/previews/" + m[1] + ".webp" : path;
+  return SITE + "/" + encodeURI(p.replace(/^\//, ""));
+}
+
+function eventData(events, kind) {
+  const now = today();
+  const out = [];
+  for (const e of events) {
+    if (kind !== "all" && e.type !== kind) continue;
+    const n = e.repeat === "weekly" && e.count ? e.count : 1;
+    for (let i = 0; i < n; i++) {
+      const date = addDays(e.date, i * 7);
+      if (date < now) continue;
+      const t = times(e.time);
+      const off = offsetFor(date);
+      const ev = {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        name: e.title + (n > 1 ? " (week " + (i + 1) + " of " + n + ")" : ""),
+        startDate: t ? date + "T" + t[0] + ":00" + off : date,
+        endDate: t ? date + "T" + t[1] + ":00" + off : date,
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: !e.location || /western dance center/i.test(e.location) ? HALL : { "@type": "Place", name: e.location, address: e.location + ", Spokane Valley, WA" },
+        image: [absolute(e.flyer) || SITE + "/images/share.jpg"],
+        description: [e.description, e.dancing, e.admission].filter(Boolean).map((x) => x.trim().replace(/([^.!?])$/, "$1.")).join(" ").slice(0, 300) ||
+          (e.type === "dance" ? "Square dance with the Valley Cross Trailers." : "Beginner square dance lessons. No partner or experience needed."),
+        organizer: CLUB,
+        url: SITE + (e.type === "dance" ? "/dances.html" : "/lessons.html"),
+      };
+      const price = /\$\s*(\d+(?:\.\d\d)?)/.exec([e.admission, e.description].filter(Boolean).join(" "));
+      if (price) ev.offers = { "@type": "Offer", price: price[1], priceCurrency: "USD", availability: "https://schema.org/InStock", url: ev.url, validFrom: e.date + "T00:00:00" + off };
+      if (e.caller) ev.performer = { "@type": "Person", name: e.caller };
+      out.push(ev);
+      if (out.length >= 30) return out;
+    }
+  }
+  return out;
+}
+
+/* Adds the event details to a page, just before </head> */
+async function withEventData(response, kind, env, request) {
+  const type = response.headers.get("content-type") || "";
+  if (response.status !== 200 || !type.includes("text/html")) return response;
+  let html = await response.text();
+  const c = await load(env, request);
+  const blocks = eventData(c.events, kind);
+  if (kind === "all" && /^\/(index(\.html)?)?$/.test(new URL(request.url).pathname)) {
+    blocks.unshift({ "@context": "https://schema.org", ...CLUB, logo: SITE + "/images/logo.webp", location: HALL });
+  }
+  if (blocks.length) {
+    const tag = '<script type="application/ld+json">' + JSON.stringify(blocks.length === 1 ? blocks[0] : blocks).replace(/</g, "\\u003c") + "</script>\n";
+    html = html.replace("</head>", tag + "</head>");
+  }
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
+  return new Response(html, { status: 200, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -172,6 +274,11 @@ export default {
       return json({ error: "Something went wrong on the website. Please try again in a moment." }, 500);
     }
 
-    return env.ASSETS.fetch(request);
+    const asset = await env.ASSETS.fetch(request);
+    const kind = request.method === "GET" && SEO_PAGES[path];
+    if (kind) {
+      try { return await withEventData(asset, kind, env, request); } catch (e) { return env.ASSETS.fetch(request); }
+    }
+    return asset;
   },
 };
