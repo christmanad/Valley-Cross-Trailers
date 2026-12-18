@@ -1050,6 +1050,11 @@ a:hover { color: var(--red-deep); }
   box-shadow: 6px 6px 0 var(--gold);
   background: white;
   min-height: 420px;
+  padding: 20px 22px 24px;
+}
+
+@media (max-width: 760px) {
+  .animator { padding: 12px 10px 16px; }
 }
 
 .animator .sda-call:empty::before {
