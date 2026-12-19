@@ -151,7 +151,7 @@ const HALL = {
   name: "Western Dance Center",
   address: { "@type": "PostalAddress", streetAddress: "1901 N Sullivan Rd", addressLocality: "Spokane Valley", addressRegion: "WA", postalCode: "99216", addressCountry: "US" },
 };
-const CLUB = { "@type": "Organization", name: "Valley Cross Trailers Square Dance Club", url: SITE + "/" };
+const CLUB = { "@type": "Organization", name: "Valley Cross Trailers Square & Round Dance Club", url: SITE + "/" };
 const SEO_PAGES = { "/": "all", "/index": "all", "/index.html": "all", "/dances": "dance", "/dances.html": "dance", "/lessons": "lesson", "/lessons.html": "lesson", "/calendar": "all", "/calendar.html": "all" };
 
 function offsetFor(date) {
