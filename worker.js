@@ -1,3 +1,5 @@
+import { photoRoutes } from "./photos-api.js";
+
 /* Valley Cross Trailers: calendar helper (Cloudflare Worker).
    - GET  /api/events          the club's events (dances and lessons), used by every page
    - PUT  /api/events          save the whole list (needs the editing passcode)
@@ -269,6 +271,10 @@ export default {
         return bad || json({ ok: true });
       }
       if (path === "/api/files" && request.method === "POST") return upload(request, env);
+      if (path === "/api/photos" || path.startsWith("/api/photos/") || path.startsWith("/photos/")) {
+        const r = await photoRoutes(request, env, path, checkPasscode);
+        if (r) return r;
+      }
       if (path.startsWith("/files/") && request.method === "GET") return sendFile(path.slice(7), env);
     } catch (e) {
       return json({ error: "Something went wrong on the website. Please try again in a moment." }, 500);

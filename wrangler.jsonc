@@ -10,5 +10,8 @@
   },
   "kv_namespaces": [
     { "binding": "CALENDAR", "id": "209064f561a843038a569c8bf0bdb0e5" }
+  ],
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "valley-cross-trailers-photos" }
   ]
 }
