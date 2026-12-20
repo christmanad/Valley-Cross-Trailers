@@ -91,7 +91,7 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAG4eWygsUFCS5boj';
 
   fetch('/api/photos', { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error(); return r.json(); })
-    .then(d => { all = d.photos || []; fillPicker(); drawGrid(); })
+    .then(d => { all = d.photos || []; fillPicker(); drawGrid(); startHero(); })
     .catch(() => {
       $('#photoGrid').replaceChildren(el('p', 'The photos could not load. Refresh the page to try again.', 'empty-note'));
     });
@@ -157,6 +157,78 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAG4eWygsUFCS5boj';
     const dx = ev.changedTouches[0].clientX - startX;
     if (Math.abs(dx) > 50) { show(current + (dx < 0 ? 1 : -1)); if (timer) setPlaying(true); }
     startX = null;
+  });
+
+
+  /* ---------- slideshow beside the page title ---------- */
+
+  const HERO_SECONDS = 5;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let heroList = [];
+  let heroAt = 0;
+  let heroTimer = null;
+  let heroFront = 'A';
+  let heroPaused = calm;
+
+  function heroShowPhoto(i, instant) {
+    heroAt = (i + heroList.length) % heroList.length;
+    const p = heroList[heroAt];
+    const front = $('#hero' + heroFront);
+    const back = $('#hero' + (heroFront === 'A' ? 'B' : 'A'));
+    const swap = () => {
+      back.alt = p.caption || ('Photo from ' + p.title);
+      back.classList.add('on');
+      front.classList.remove('on');
+      heroFront = heroFront === 'A' ? 'B' : 'A';
+      $('#heroCaption').textContent = p.title + ', ' + niceDate(p.date) + (p.caption ? ' – ' + p.caption : '');
+    };
+    back.onload = swap;
+    back.src = '/photos/' + p.id + '.jpg';
+    if (back.complete && back.naturalWidth) { back.onload = null; swap(); }
+    if (instant) { front.classList.remove('on'); }
+    const next = heroList[(heroAt + 1) % heroList.length];
+    if (next) new Image().src = '/photos/' + next.id + '.jpg';
+  }
+
+  function heroPlay(on) {
+    clearInterval(heroTimer);
+    heroTimer = null;
+    heroPaused = !on;
+    if (on && heroList.length > 1) heroTimer = setInterval(() => heroShowPhoto(heroAt + 1), HERO_SECONDS * 1000);
+    const b = $('#heroPause');
+    b.textContent = on ? 'Pause' : 'Play';
+    b.setAttribute('aria-pressed', String(!on));
+    b.hidden = heroList.length < 2;
+  }
+
+  function startHero() {
+    if (!all.length) return;
+    heroList = all.slice();
+    for (let i = heroList.length - 1; i > 0; i--) {   // a fresh order each visit
+      const j = Math.floor(Math.random() * (i + 1));
+      [heroList[i], heroList[j]] = [heroList[j], heroList[i]];
+    }
+    $('#heroShow').hidden = false;
+    heroShowPhoto(0, true);
+    heroPlay(!heroPaused);
+  }
+
+  $('#heroPause').addEventListener('click', () => heroPlay(heroPaused));
+
+  /* clicking the slideshow opens that photo in the full-screen viewer */
+  $('#heroFrame').addEventListener('click', () => {
+    const p = heroList[heroAt];
+    if (!p) return;
+    if (!shown.some(x => x.id === p.id)) { $('#danceSelect').value = ''; drawGrid(); }
+    heroPlay(false);
+    open(shown.findIndex(x => x.id === p.id), false);
+  });
+
+  /* rest while the page is in the background */
+  document.addEventListener('visibilitychange', () => {
+    if (!heroList.length) return;
+    if (document.hidden) { clearInterval(heroTimer); heroTimer = null; }
+    else if (!heroPaused) heroPlay(true);
   });
 
   /* ---------- sharing photos ---------- */

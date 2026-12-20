@@ -52,10 +52,22 @@
   </header>
 
   <main id="main">
-    <section class="barn page-head">
-      <div class="wrap">
-        <h1>Dance photos</h1>
-        <p>Pictures from our club dances, shared by dancers. Pick a dance to see its photos, or play them as a slideshow.</p>
+    <section class="barn page-head photo-hero">
+      <div class="wrap photo-hero-grid">
+        <div>
+          <h1>Dance photos</h1>
+          <p>Pictures from our club dances, shared by dancers. Pick a dance to see its photos, or play them as a slideshow.</p>
+        </div>
+        <figure class="hero-show" id="heroShow" hidden>
+          <button class="hero-frame" type="button" id="heroFrame" aria-label="Open this photo full screen">
+            <img id="heroA" alt="">
+            <img id="heroB" alt="">
+          </button>
+          <figcaption>
+            <span id="heroCaption" aria-live="off"></span>
+            <button class="btn btn-small btn-plain" type="button" id="heroPause" aria-pressed="false">Pause</button>
+          </figcaption>
+        </figure>
       </div>
       <img class="ridge" src="images/pine-ridge.svg" alt="">
     </section>
