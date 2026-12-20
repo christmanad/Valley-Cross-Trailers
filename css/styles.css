@@ -1304,3 +1304,6 @@ a:hover { color: var(--red-deep); }
 
 /* anything marked hidden stays hidden, whatever its layout */
 [hidden] { display: none !important; }
+
+.footer-links .officer-link { font-weight: 400; opacity: 0.8; }
+.officer-tabs { margin: 0; }

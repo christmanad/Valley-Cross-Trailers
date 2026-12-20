@@ -251,6 +251,11 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    /* short address for club officers */
+    if (path === "/admin" || path === "/admin/") {
+      return Response.redirect(new URL("/edit.html", url).toString(), 302);
+    }
+
     /* valleycrosstrailers.com (without www) goes to www.valleycrosstrailers.com */
     if (url.hostname === "valleycrosstrailers.com") {
       url.hostname = "www.valleycrosstrailers.com";
