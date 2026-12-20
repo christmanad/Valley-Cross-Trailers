@@ -26,3 +26,9 @@ Until it's filled in, the form asks visitors to call or text Adam instead.
 - Each flyer picture in `flyers/` has a small preview in `flyers/previews/` (same name, `.webp`) that the event tickets and posters show; "View flyer" still opens the full-size file. When adding a flyer by hand, add a preview too, or upload it through the calendar editor, which shrinks pictures automatically.
 - `images/share.jpg` is the picture shown when the site is shared on Facebook or in a text message.
 - `sitemap.xml` and `robots.txt` help search engines. The site's address, https://www.valleycrosstrailers.com, is written into every page's link-preview tags and into `sitemap.xml` and `robots.txt`; if it ever changes, update those. `worker.js` sends visitors who leave off the www to the www address.
+
+## Dance photos
+- Visitors share photos on `/photos.html`. They pick the dance (from the calendar's past dances, or "another event"), choose up to 12 photos, and pass Cloudflare's Turnstile robot check. Photos are shrunk in the browser and their hidden details (such as GPS location) are removed before sending.
+- Shared photos wait for approval at `/edit-photos.html` (same passcode as the calendar editor). Approve or delete them there, and fix the event, date, caption or name of photos already on the website, or remove them.
+- Pictures are stored in the R2 storage `valley-cross-trailers-photos` (binding `PHOTOS`); their details are in the calendar storage. The program is `photos-api.js`, used by `worker.js`.
+- Settings: the Turnstile site key is at the top of `js/photos.js`; the Turnstile secret key is the Cloudflare secret `TURNSTILE_SECRET`.
