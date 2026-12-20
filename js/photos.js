@@ -175,17 +175,24 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAG4eWygsUFCS5boj';
     const p = heroList[heroAt];
     const front = $('#hero' + heroFront);
     const back = $('#hero' + (heroFront === 'A' ? 'B' : 'A'));
+    const fg = back.querySelector('.fg');
+    const bg = back.querySelector('.bg');
+    const src = '/photos/' + p.id + '.jpg';
+    let done = false;
     const swap = () => {
-      back.alt = p.caption || ('Photo from ' + p.title);
+      if (done) return;
+      done = true;
+      fg.alt = p.caption || ('Photo from ' + p.title);
       back.classList.add('on');
       front.classList.remove('on');
       heroFront = heroFront === 'A' ? 'B' : 'A';
       $('#heroCaption').textContent = p.title + ', ' + niceDate(p.date) + (p.caption ? ' – ' + p.caption : '');
     };
-    back.onload = swap;
-    back.src = '/photos/' + p.id + '.jpg';
-    if (back.complete && back.naturalWidth) { back.onload = null; swap(); }
-    if (instant) { front.classList.remove('on'); }
+    fg.onload = swap;
+    fg.src = src;
+    bg.src = src;
+    if (fg.complete && fg.naturalWidth) swap();
+    if (instant) front.classList.remove('on');
     const next = heroList[(heroAt + 1) % heroList.length];
     if (next) new Image().src = '/photos/' + next.id + '.jpg';
   }
