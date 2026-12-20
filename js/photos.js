@@ -164,6 +164,7 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAG4eWygsUFCS5boj';
   const form = $('#shareForm');
   const status = $('#shareStatus');
   let robotToken = '';
+  let robotAt = 0;
   let robotWidget = null;
   let chosen = [];
 
@@ -247,7 +248,8 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAG4eWygsUFCS5boj';
     window.vctTurnstileReady = () => {
       robotWidget = window.turnstile.render('#robot', {
         sitekey: TURNSTILE_SITE_KEY,
-        callback: t => { robotToken = t; },
+        callback: t => { robotToken = t; robotAt = Date.now(); },
+        'refresh-expired': 'auto',
         'expired-callback': () => { robotToken = ''; },
         'error-callback': () => { robotToken = ''; }
       });
@@ -283,6 +285,10 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAG4eWygsUFCS5boj';
     if (!chosen.length) return say('Choose at least one photo.', 'bad');
     if (!$('#consent').checked) return say('Please check the box to confirm the photos are OK to post.', 'bad');
     if (!robotToken) return say('Please complete the “I’m not a robot” check.', 'bad');
+    if (Date.now() - robotAt > 4 * 60 * 1000) {
+      resetRobot();
+      return say('The “I’m not a robot” check expired. Wait for a new check mark, then tap Send photos again.', 'bad');
+    }
 
     const btn = $('#shareBtn');
     btn.disabled = true;

@@ -70,20 +70,30 @@ function sortPhotos(list) {
 
 /* ---------- robot check ---------- */
 
-async function passedRobotCheck(token, request, env) {
-  if (!token) return false;
+async function robotCheck(token, request, env) {
+  if (!token) return { ok: false, codes: ["missing-input-response"] };
   const form = new FormData();
-  form.append("secret", env.TURNSTILE_SECRET);
+  form.append("secret", String(env.TURNSTILE_SECRET).trim());
   form.append("response", token);
   const ip = request.headers.get("cf-connecting-ip");
   if (ip) form.append("remoteip", ip);
   try {
     const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
     const j = await r.json();
-    return j.success === true;
+    return { ok: j.success === true, codes: j["error-codes"] || [] };
   } catch (e) {
-    return false;
+    return { ok: false, codes: ["could-not-reach-cloudflare"] };
   }
+}
+
+function robotMessage(codes) {
+  if (codes.includes("invalid-input-secret") || codes.includes("missing-input-secret")) {
+    return "Photo sharing has a setup problem on our end (the robot-check secret key). Please try again later.";
+  }
+  if (codes.includes("timeout-or-duplicate")) {
+    return "The “I’m not a robot” check expired. Please wait for a new check mark, then tap Send photos again.";
+  }
+  return "The “I’m not a robot” check didn’t go through. Please try it again.";
 }
 
 /* ---------- sharing photos ---------- */
@@ -98,8 +108,10 @@ async function share(request, env) {
   let form;
   try { form = await request.formData(); } catch (e) { return reply({ error: "Your photos could not be read. Please try again." }, 400); }
 
-  if (!(await passedRobotCheck(form.get("token"), request, env))) {
-    return reply({ error: "The “I’m not a robot” check didn’t go through. Please try it again.", robot: true }, 403);
+  const robot = await robotCheck(form.get("token"), request, env);
+  if (!robot.ok) {
+    console.log("Turnstile check failed:", robot.codes.join(", "));
+    return reply({ error: robotMessage(robot.codes), robot: true, codes: robot.codes }, 403);
   }
 
   const date = text(form.get("date"), 10);
