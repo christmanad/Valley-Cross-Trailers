@@ -11,7 +11,7 @@ import { photoRoutes } from "./photos-api.js";
    Each day the calendar is saved, a dated copy is kept for 90 days (backup-YYYY-MM-DD). */
 
 const TZ = "America/Los_Angeles";
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 7 * 1024 * 1024;
 const FILE_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "application/pdf": "pdf" };
 const FIELDS = ["title", "type", "date", "repeat", "count", "time", "location", "admission", "dancing", "caller", "cuer", "description", "flyer", "pdf"];
 
@@ -122,13 +122,13 @@ async function save(request, env) {
 async function upload(request, env) {
   const bad = await checkPasscode(request, env);
   if (bad) return bad;
-  if (Number(request.headers.get("content-length") || 0) > MAX_BYTES + 200000) return json({ error: "That file is over 5 MB. Try a smaller picture." }, 413);
+  if (Number(request.headers.get("content-length") || 0) > MAX_BYTES + 200000) return json({ error: "That file is over 7 MB. Try a smaller file." }, 413);
   let form;
   try { form = await request.formData(); } catch (e) { return json({ error: "Could not read the file." }, 400); }
   const file = form.get("file");
   if (!file || typeof file === "string" || !file.size) return json({ error: "Please choose a file." }, 400);
   if (!FILE_TYPES[file.type]) return json({ error: "The flyer must be a picture (JPG, PNG, WEBP) or a PDF." }, 400);
-  if (file.size > MAX_BYTES) return json({ error: "That file is over 5 MB. Try a smaller picture." }, 400);
+  if (file.size > MAX_BYTES) return json({ error: "That file is over 7 MB. Try a smaller file." }, 400);
   const id = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
   await env.CALENDAR.put("file:" + id, await file.arrayBuffer(), { metadata: { type: file.type, name: String(file.name || "").slice(0, 120) } });
   return json({ ok: true, path: "/files/" + id });

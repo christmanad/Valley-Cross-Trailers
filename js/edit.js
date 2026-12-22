@@ -338,7 +338,7 @@
     const picked = input.files && input.files[0];
     if (!picked) return Promise.resolve('');
     return shrink(picked).then(file => {
-      if (file.size > 5 * 1024 * 1024) throw new Error('“' + picked.name + '” is over 5 MB. Try a smaller file.');
+      if (file.size > 7 * 1024 * 1024) throw new Error('“' + picked.name + '” is over 7 MB. Try a smaller file.');
       const fd = new FormData();
       fd.append('file', file);
       return api('/api/files', { method: 'POST', body: fd }).then(d => d.path);
