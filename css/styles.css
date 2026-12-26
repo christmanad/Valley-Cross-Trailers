@@ -1384,3 +1384,7 @@ a:hover { color: var(--red-deep); }
 
 /* keep a time like "7:00 to 9:00 PM" on one line */
 .nowrap { white-space: nowrap; }
+
+/* links inside the red page headers */
+.barn p a { color: var(--gold-soft); font-weight: 700; }
+.barn p a:hover { color: white; }
