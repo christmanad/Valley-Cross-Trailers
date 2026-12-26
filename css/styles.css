@@ -1381,3 +1381,6 @@ a:hover { color: var(--red-deep); }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { transition: none; }
 }
+
+/* keep a time like "7:00 to 9:00 PM" on one line */
+.nowrap { white-space: nowrap; }

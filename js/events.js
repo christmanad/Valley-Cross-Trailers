@@ -120,9 +120,13 @@ function card(e) {
   body.append(el('p', kind, 'ticket-kind'));
 
   const facts = el('dl', '', 'ticket-facts');
+  /* the date, then the time kept on one line */
+  const when = el('dd');
+  when.append(document.createTextNode(longDate(e.date) + (e.time ? ', ' : '')));
+  if (e.time) when.append(el('span', e.time, 'nowrap'));
+  facts.append(el('dt', 'When'), when);
+
   [
-    ['When', longDate(e.date) + (e.time ? ', ' + e.time : '')],
-    ['Where', e.location],
     ['Cost', e.admission],
     ['Dancing', e.dancing],
     ['Caller', e.caller],
