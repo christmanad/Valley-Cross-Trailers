@@ -96,6 +96,143 @@ function link(text, file, download = false) {
   return a;
 }
 
+
+/* ---------- "Add to my calendar" ---------- */
+
+const HALL_ADDRESS = 'Western Dance Center, 1901 N Sullivan Rd, Spokane Valley, WA 99216';
+const SITE_URL = 'https://www.valleycrosstrailers.com';
+
+/* "7:00–9:00 PM" -> ["190000", "210000"] */
+function clockTimes(text) {
+  const m = /(\d{1,2})(?::(\d\d))?\s*(am|pm)?\s*(?:[–—-]|to)\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)/i.exec(text || '');
+  if (!m) return null;
+  const endAp = m[6].toLowerCase();
+  const startAp = (m[3] || endAp).toLowerCase();
+  const h24 = (h, ap) => (Number(h) % 12) + (ap === 'pm' ? 12 : 0);
+  let sh = h24(m[1], startAp);
+  const eh = h24(m[4], endAp);
+  if (!m[3] && sh > eh) sh -= 12;
+  const f = (h, mm) => String(h).padStart(2, '0') + (mm || '00') + '00';
+  return [f(sh, m[2]), f(eh, m[5])];
+}
+
+function placeOf(e) {
+  return !e.location || /western dance center/i.test(e.location) ? HALL_ADDRESS : e.location;
+}
+
+function detailsOf(e) {
+  return [
+    e.type === 'dance' ? 'Valley Cross Trailers club dance' : 'Valley Cross Trailers beginner lessons',
+    e.admission && 'Cost: ' + e.admission,
+    e.dancing,
+    e.caller && 'Caller: ' + e.caller,
+    e.cuer && 'Cuer: ' + e.cuer,
+    e.description,
+    SITE_URL + (e.type === 'dance' ? '/dances.html' : '/lessons.html')
+  ].filter(Boolean).join('\n');
+}
+
+/* weeks left in a lesson course, counting the one shown */
+function weeksLeft(e) {
+  return e.session ? e.sessions - e.session + 1 : 1;
+}
+
+function icsText(e) {
+  const esc = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const day = e.date.replace(/-/g, '');
+  const t = clockTimes(e.time);
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Valley Cross Trailers//Club Calendar//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VTIMEZONE',
+    'TZID:America/Los_Angeles',
+    'BEGIN:DAYLIGHT',
+    'TZOFFSETFROM:-0800',
+    'TZOFFSETTO:-0700',
+    'TZNAME:PDT',
+    'DTSTART:19700308T020000',
+    'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU',
+    'END:DAYLIGHT',
+    'BEGIN:STANDARD',
+    'TZOFFSETFROM:-0700',
+    'TZOFFSETTO:-0800',
+    'TZNAME:PST',
+    'DTSTART:19701101T020000',
+    'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU',
+    'END:STANDARD',
+    'END:VTIMEZONE',
+    'BEGIN:VEVENT',
+    'UID:' + e.id + '-' + day + '@valleycrosstrailers.com',
+    'DTSTAMP:' + stamp
+  ];
+  if (t) {
+    lines.push('DTSTART;TZID=America/Los_Angeles:' + day + 'T' + t[0], 'DTEND;TZID=America/Los_Angeles:' + day + 'T' + t[1]);
+  } else {
+    const next = toDate(e.date);
+    next.setDate(next.getDate() + 1);
+    lines.push('DTSTART;VALUE=DATE:' + day, 'DTEND;VALUE=DATE:' + iso(next).replace(/-/g, ''));
+  }
+  if (weeksLeft(e) > 1) lines.push('RRULE:FREQ=WEEKLY;COUNT=' + weeksLeft(e));
+  lines.push(
+    'SUMMARY:' + esc(e.title),
+    'LOCATION:' + esc(placeOf(e)),
+    'DESCRIPTION:' + esc(detailsOf(e)),
+    'URL:' + SITE_URL + (e.type === 'dance' ? '/dances.html' : '/lessons.html'),
+    'END:VEVENT',
+    'END:VCALENDAR'
+  );
+  /* calendar files want lines no longer than 75 characters */
+  return lines.map(l => {
+    let out = '';
+    while (l.length > 74) { out += l.slice(0, 74) + '\r\n '; l = l.slice(74); }
+    return out + l;
+  }).join('\r\n') + '\r\n';
+}
+
+function googleLink(e) {
+  const day = e.date.replace(/-/g, '');
+  const t = clockTimes(e.time);
+  let dates;
+  if (t) {
+    dates = day + 'T' + t[0] + '/' + day + 'T' + t[1];
+  } else {
+    const next = toDate(e.date);
+    next.setDate(next.getDate() + 1);
+    dates = day + '/' + iso(next).replace(/-/g, '');
+  }
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates, ctz: 'America/Los_Angeles', location: placeOf(e), details: detailsOf(e) });
+  if (weeksLeft(e) > 1) q.set('recur', 'RRULE:FREQ=WEEKLY;COUNT=' + weeksLeft(e));
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+
+function calendarButtons(e) {
+  const box = el('div', '', 'add-cal');
+  const ics = el('button', 'Add to my calendar', 'btn btn-small');
+  ics.type = 'button';
+  ics.setAttribute('aria-label', 'Add ' + e.title + ' to my calendar');
+  ics.addEventListener('click', () => {
+    const blob = new Blob([icsText(e)], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = slug(e.title) + '.ics';
+    document.body.append(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+  const g = el('a', 'Google Calendar', 'add-cal-google');
+  g.href = googleLink(e);
+  g.target = '_blank';
+  g.rel = 'noopener';
+  g.setAttribute('aria-label', 'Add ' + e.title + ' to Google Calendar');
+  box.append(ics, g);
+  if (weeksLeft(e) > 1) box.append(el('span', 'Adds all ' + weeksLeft(e) + ' remaining weeks', 'add-cal-note'));
+  return box;
+}
+
 /* One event as an admission ticket: date stub, details, flyer */
 function card(e) {
   const d = toDate(e.date);
@@ -137,6 +274,8 @@ function card(e) {
   body.append(facts);
 
   if (e.description) body.append(el('p', e.description));
+
+  body.append(calendarButtons(e));
 
   if (e.flyer || e.pdf) {
     const links = el('div', '', 'ticket-links');
@@ -226,10 +365,22 @@ function monthCalendar(root, all) {
         const label = e.session ? `${e.title} (wk ${e.session})` : e.title;
         const a = el('a', '', 'cal-event cal-' + e.type);
         a.append(el('span', label, 'cal-full'), el('span', e.type === 'dance' ? 'Dance' : 'Lesson', 'cal-short'));
+        if (e.time) a.append(el('span', e.time, 'cal-time'));   // shown when printed
         a.href = '#' + e.id;
         a.title = [label, e.time, e.location].filter(Boolean).join(' • ');
         cell.append(a);
       });
+
+      /* on phones the whole day square can be tapped, not just the small label */
+      const first = (byDate[key] || [])[0];
+      if (first) {
+        cell.classList.add('has-event');
+        cell.addEventListener('click', ev => {
+          if (ev.target.closest('a')) return;
+          const card = document.getElementById(first.id);
+          if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + first.id); }
+        });
+      }
 
       cells.push(cell);
     }

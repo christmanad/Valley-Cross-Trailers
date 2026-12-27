@@ -1,0 +1,26 @@
+{
+  "name": "Valley Cross Trailers Square & Round Dance Club",
+  "short_name": "Cross Trailers",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F3E7CC",
+  "theme_color": "#A1282C",
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

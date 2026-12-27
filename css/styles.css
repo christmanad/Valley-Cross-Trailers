@@ -1388,3 +1388,65 @@ a:hover { color: var(--red-deep); }
 /* links inside the red page headers */
 .barn p a { color: var(--gold-soft); font-weight: 700; }
 .barn p a:hover { color: white; }
+
+/* "Add to my calendar" on each ticket */
+.add-cal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 14px;
+}
+
+.add-cal .btn { margin: 0; }
+.add-cal-google { font-weight: 700; font-size: 0.95rem; }
+.add-cal-note { flex-basis: 100%; font-size: 0.85rem; color: var(--muted); }
+
+/* ---------- Calendar: print button, printing, phone taps ---------- */
+
+.print-bar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+.print-only, .cal-time { display: none; }
+
+@media (max-width: 760px) {
+  .month-day.has-event { cursor: pointer; }
+  .month-day.has-event:active { background: var(--straw); }
+  .cal-event { padding: 6px 2px; font-size: 0.7rem; }
+  .print-bar { justify-content: flex-start; }
+}
+
+@media print {
+  @page { size: landscape; margin: 0.4in; }
+
+  body { background: white; font-size: 11pt; }
+  .site-header, .site-footer, .page-head, .print-bar, .month-btn, .skip,
+  main > section:not(:has([data-month-calendar])) { display: none !important; }
+
+  main > section:has([data-month-calendar]) { padding: 0; }
+  .wrap { max-width: none; padding: 0; }
+  .print-only { display: block; }
+  .print-title { margin: 0 0 6px; font-size: 9.5pt; color: #333; max-width: none; }
+
+  .month { box-shadow: none; border: 1.5pt solid #000; }
+  .month-head { background: white; border-bottom: 1.5pt solid #000; padding: 4px 8px; justify-content: center; }
+  .month-head h2 { color: #000; font-size: 20pt; }
+  .month-dow { background: #eee; border-bottom: 1pt solid #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .month-day { min-height: 0.95in; border-color: #999; break-inside: avoid; }
+  .month-day.empty { background: #f4f4f4; }
+  .month-day.past .day-num { color: #000; }
+  .month-day.today { box-shadow: none; }
+  .month-day.today .day-num::after { content: ""; }
+
+  .cal-event {
+    font-size: 8.5pt;
+    padding: 2px 4px;
+    color: #000 !important;
+    background: white !important;
+    border: 1pt solid #000;
+    border-left-width: 4pt;
+  }
+  .cal-dance { border-left-color: #A1282C; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cal-lesson { border-left-color: #C98A12; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cal-full { display: inline !important; }
+  .cal-short { display: none !important; }
+  .cal-time { display: block; font-weight: 400; }
+}
